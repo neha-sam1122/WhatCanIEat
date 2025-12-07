@@ -1,0 +1,178 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+/* Background Image */
+.bg-image {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: url('bg1.jpg') no-repeat center center/cover;
+    z-index: -1;
+}
+
+/* Page Content */
+.content {
+    position: absolute;
+    top: 50%;
+    left: 10%;
+    transform: translateY(-50%);
+    color: white;
+}
+
+.content h2 {
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+.content h1 {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+/* Signup & Login Containers */
+.signup-container, .login-container {
+    position: absolute;
+    top: 50%;
+    left: 80%;
+    transform: translate(-60%,-50%);
+    background: rgba(0, 0, 0, 0.8);
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.3);
+    width: 350px;
+    color: white;
+}
+/*background: rgba(0, 128, 0, 0.8);*/
+
+
+/* Form Styling */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+label {
+    font-size: 14px;
+    text-align: left;
+}
+
+input {
+    padding: 8px;
+    border: none;
+    border-radius: 5px;
+}
+
+button {
+    background: lightgreen;
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: darkgreen;
+}
+
+/* Links */
+p {
+    font-size: 14px;
+}
+
+a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+body {
+    transition: opacity 0.5s ease-in-out;
+}
+
+/* Fade-in effect */
+body {
+    opacity: 0;
+    animation: fadeIn 0.5s ease-in forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+/* Password validation styles */
+.password-requirements {
+    font-size: 0.85em;
+    margin: 10px 0;
+    padding: 10px 15px;
+    background-color: #f8f8f8;
+    border-radius: 5px;
+}
+
+.password-requirements p {
+    margin: 0 0 5px 0;
+    font-weight: bold;
+}
+
+.password-requirements ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.password-requirements li {
+    margin: 3px 0;
+    color: #ff3333;
+}
+
+.password-requirements li.valid {
+    color: #00cc66;
+}
+
+.password-requirements li.valid:before {
+    content: "✓ ";
+}
+
+.password-requirements li:before {
+    content: "✗ ";
+}
+
+.password-strength-meter {
+    height: 5px;
+    margin: 10px 0;
+    background: #e0e0e0;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.password-strength-meter div {
+    height: 100%;
+    width: 0;
+    border-radius: 3px;
+    transition: width 0.3s ease-in-out, background-color 0.3s ease-in-out;
+}
+
+.strength-weak {
+    width: 33% !important;
+    background-color: #ff6666;
+}
+
+.strength-medium {
+    width: 66% !important;
+    background-color: #ffcc00;
+}
+
+.strength-strong {
+    width: 100% !important;
+    background-color: #00cc66;
+}
+
+/* Disabled button styling */
+button:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+}

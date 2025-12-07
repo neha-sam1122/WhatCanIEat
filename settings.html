@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Settings</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f2f5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding-top: 80px;
+            padding-bottom: 60px;
+        }
+
+        .content-wrapper {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            max-width: 600px;
+            z-index: 1;
+            margin: 20px;
+        }
+
+        .settings-header {
+            text-align: center;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .back-arrow {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 20px;
+            color: #555;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .back-arrow:hover {
+            color: #4CAF50;
+        }
+
+        .profile-pic-container {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            margin: 0 auto;
+        }
+
+        .profile-pic {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: #e0e0e0;
+            background-position: center;
+            background-size: cover;
+            margin: 0 auto;
+            border: 3px solid white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .edit-profile-pic {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 36px;
+            height: 36px;
+            background: #4CAF50;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            cursor: pointer;
+            font-size: 18px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        #profile-pic-input {
+            display: none;
+        }
+
+        .settings-container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .settings-container h3 {
+            margin-top: 0;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+            color: #333;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Poppins', sans-serif;
+            box-sizing: border-box;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: 500;
+        }
+
+        button {
+            background: #4CAF50;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background 0.3s;
+            width: 100%;
+        }
+
+        button:hover {
+            background: #45a049;
+        }
+
+        .two-column {
+            display: flex;
+            gap: 15px;
+        }
+
+        .two-column > div {
+            flex: 1;
+        }
+
+        .preference-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .preference-toggle:last-child {
+            border-bottom: none;
+        }
+
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: #4CAF50;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            background: white;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            box-sizing: border-box;
+        }
+
+        /* Logo */
+        .logo img {
+            width: 150px;
+            height: auto;
+        }
+
+        /* Navigation Menu */
+        nav ul {
+            display: flex;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        nav ul li {
+            margin-left: 20px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: black;
+            font-size: 16px;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: #4CAF50;
+        }
+
+        /* Logout Button */
+        .contact-btn {
+            padding: 8px 15px;
+            border: 2px solid black;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            background: none;
+            color: black;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        .contact-btn:hover {
+            background: black;
+            color: white;
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: white;
+            padding: 10px 0;
+            display: flex;
+            justify-content: space-around;
+            box-shadow: 0px -2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+        }
+
+        .nav-item {
+            text-align: center;
+            color: #000000;
+            cursor: pointer;
+            padding: 5px 10px;
+        }
+
+        .nav-item.active {
+            font-weight: bold;
+            color: #4CAF50;
+        }
+
+        .message {
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            text-align: center;
+            display: none;
+            width: 100%;
+        }
+
+        .success {
+            background-color: #dff0d8;
+            color: #3c763d;
+            border: 1px solid #d6e9c6;
+        }
+
+        .error {
+            background-color: #f2dede;
+            color: #a94442;
+            border: 1px solid #ebccd1;
+        }
+
+        @media (max-width: 768px) {
+            .logo img {
+                width: 120px;
+            }
+            
+            nav ul li {
+                margin-left: 10px;
+            }
+            
+            nav ul li a {
+                font-size: 14px;
+            }
+            
+            header {
+                padding: 10px 15px;
+            }
+            
+            .two-column {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 576px) {
+            nav ul li:not(:first-child):not(:nth-child(2)) {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="logo.png" alt="Recipe Search Logo">
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.php">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="#">Blog</a></li>
+            </ul>
+        </nav>
+        <a href="logout.php" class="contact-btn">LOGOUT</a>
+    </header>
+
+    <div class="content-wrapper">
+        <div id="message" class="message"></div>
+        
+        <div class="settings-header">
+            <a href="profile.html" class="back-arrow">
+                <i class="fas fa-arrow-left"></i>
+            </a>
+            <div class="profile-pic-container">
+                <div id="profile-pic" class="profile-pic"></div>
+                <div class="edit-profile-pic" onclick="document.getElementById('profile-pic-input').click()">
+                    <i class="fas fa-plus"></i>
+                </div>
+                <input type="file" id="profile-pic-input" accept="image/*">
+            </div>
+            <h2>Profile Settings</h2>
+        </div>
+        
+        <div class="settings-container">
+            <h3>Basic Information</h3>
+            <form id="basic-info-form">
+                <div class="input-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                </div>
+                <div class="input-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" placeholder="Enter your phone number">
+                </div>
+                <button type="submit">Update Basic Information</button>
+            </form>
+        </div>
+        
+        <div class="settings-container">
+            <h3>Personal Details</h3>
+            <form id="personal-details-form">
+                <div class="two-column">
+                    <div class="input-group">
+                        <label for="birthdate">Date of Birth</label>
+                        <input type="date" id="birthdate" name="birthdate">
+                    </div>
+                    <div class="input-group">
+                        <label for="gender">Gender</label>
+                        <select id="gender" name="gender">
+                            <option value="">Select Gender</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="non-binary">Non-binary</option>
+                            <option value="prefer-not-to-say">Prefer not to say</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="location">Location</label>
+                    <input type="text" id="location" name="location" placeholder="City, Country">
+                </div>
+                <div class="input-group">
+                    <label for="bio">About Me</label>
+                    <textarea id="bio" name="bio" placeholder="Tell us about yourself..."></textarea>
+                </div>
+                <button type="submit">Update Personal Details</button>
+            </form>
+        </div>
+        
+        <div class="settings-container">
+            <h3>Cooking Preferences</h3>
+            <form id="preferences-form">
+                <div class="input-group">
+                    <label for="diet">Dietary Preference</label>
+                    <select id="diet" name="diet">
+                        <option value="">Select Preference</option>
+                        <option value="omnivore">Omnivore</option>
+                        <option value="vegetarian">Vegetarian</option>
+                        <option value="vegan">Vegan</option>
+                        <option value="pescatarian">Pescatarian</option>
+                        <option value="paleo">Paleo</option>
+                        <option value="keto">Keto</option>
+                        <option value="gluten-free">Gluten Free</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                        <label for="allergies">Food Allergies</label>
+                        <input type="text" id="allergies" name="allergies" placeholder="E.g., nuts, shellfish, dairy">
+                    </div>
+                    <div class="input-group">
+                        <label for="cuisine">Favorite Cuisine</label>
+                        <select id="cuisine" name="cuisine">
+                            <option value="">Select Cuisine</option>
+                            <option value="italian">Italian</option>
+                            <option value="mexican">Mexican</option>
+                            <option value="chinese">Chinese</option>
+                            <option value="indian">Indian</option>
+                            <option value="japanese">Japanese</option>
+                            <option value="french">French</option>
+                            <option value="mediterranean">Mediterranean</option>
+                            <option value="thai">Thai</option>
+                            <option value="american">American</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <button id="updateBtn">Update Cooking Preferences</button>
+                </form>
+            </div>
+        </div>
+    
+        <div class="bottom-nav">
+            <div class="nav-item" onclick="window.location.href='index.php'">
+                <i class="fas fa-home"></i>
+                <div>Home</div>
+            </div>
+            <div class="nav-item active" onclick="window.location.href='profile.html'">
+                <i class="fas fa-user"></i>
+                <div>Profile</div>
+            </div>
+        </div>
+    
+        <script>
+            // Handle profile picture upload
+            document.getElementById('profile-pic-input').addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(event) {
+                        document.getElementById('profile-pic').style.backgroundImage = `url(${event.target.result})`;
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+    
+           // Handle profile picture upload
+document.getElementById('profile-pic-input').addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (file) {
+        const reader = new FileReader();
+        reader.onload = function(event) {
+            document.getElementById('profile-pic').style.backgroundImage = `url(${event.target.result})`;
+        };
+        reader.readAsDataURL(file);
+    }
+});
+
+// Handle form submissions
+document.getElementById('basic-info-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    showMessage('Basic information updated successfully!', 'success');
+    alert("Update successful!");
+});
+
+document.getElementById('personal-details-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    showMessage('Personal details updated successfully!', 'success');
+    alert("Update successful!");
+});
+
+document.getElementById('preferences-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    showMessage('Cooking preferences updated successfully!', 'success');
+    alert("Update successful!");
+});
+
+// Function to show message
+function showMessage(text, type) {
+    const messageDiv = document.getElementById('message');
+    messageDiv.textContent = text;
+    messageDiv.className = `message ${type}`;
+    messageDiv.style.display = 'block';
+    
+    setTimeout(() => {
+        messageDiv.style.display = 'none';
+    }, 3000);
+}
+
+        </script>
+    </body>
+    </html>

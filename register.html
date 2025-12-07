@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - WhatCanIEat</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Add Flaticon CSS for the icons -->
+    <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/uicons-regular-rounded/css/uicons-regular-rounded.css'>
+    <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/uicons-regular-straight/css/uicons-regular-straight.css'>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: #f5f5f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        
+        .bg-image {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background: url('signup_bg.jpeg') no-repeat center center/cover;
+            z-index: -1;
+            opacity: 0.9;
+        }
+        
+        .container {
+            display: flex;
+            background-color: white;
+            border-radius: 24px; /* Increased for more rounded corners */
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            width: 800px;
+            margin: 40px auto; /* Added top/bottom margin */
+            position: relative; /* Changed from absolute positioning */
+        }
+        
+        .form-section {
+            flex: 1;
+            padding: 40px; /* Increased padding */
+            background-color: white;
+            color: #333;
+        }
+        
+        .benefits-section {
+            flex: 1;
+            padding: 50px; /* Increased padding */
+            background-color: #f8f8f8;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            color: #333;
+            border-radius: 0 24px 24px 0; /* Added rounded corners on right side */
+        }
+        
+        .logo {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .logo img {
+            height: 80px; /* Increased logo size */
+            width: auto;
+            border-radius: 12px; /* Added rounded corners to logo */
+        }
+        
+        .password-container {
+            position: relative;
+            width: 100%;
+        }
+        
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            user-select: none;
+            z-index: 2;
+            color: #666;
+            font-size: 18px;
+        }
+        
+        .password-toggle i {
+            font-size: 18px;
+        }
+        
+        .password-toggle:hover {
+            color: #333;
+        }
+        
+        .error-message {
+            color: #ff3333;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+        
+        .password-requirements {
+            text-align: left;
+            color: #666;
+            font-size: 12px;
+            margin-top: 5px;
+            background-color: #f8f8f8;
+            padding: 10px;
+            border-radius: 12px; /* Increased for more rounded corners */
+        }
+        
+        .condition-met {
+            color: #4CAF50;
+            margin-left: 5px;
+            display: none;
+        }
+        
+        .form-section h2 {
+            margin-bottom: 20px;
+            color: #333;
+            font-size: 26px; /* Slightly larger */
+            text-align: center;
+        }
+        
+        .form-section input {
+            width: 100%;
+            padding: 14px; /* Slightly larger padding */
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 24px; /* More rounded corners */
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+        
+        .form-section button {
+            width: 100%;
+            padding: 14px; /* Slightly larger padding */
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 24px; /* More rounded corners */
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 15px; /* Slightly larger margin */
+            transition: background-color 0.3s;
+        }
+        
+        .form-section button:hover:not(:disabled) {
+            background-color: #388E3C;
+        }
+        
+        .form-section button:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+        }
+        
+        .benefits-section h2 {
+            font-size: 26px; /* Slightly larger */
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .benefits-list {
+            list-style: none;
+            padding: 0;
+            margin-top: 20px;
+        }
+        
+        .benefits-list li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .benefits-list li::before {
+            content: "✓";
+            margin-right: 10px;
+            color: #4CAF50;
+            font-weight: bold;
+        }
+        
+        .social-login {
+            display: flex;
+            justify-content: center;
+            margin-top: 25px; /* Slightly larger margin */
+        }
+        
+        .social-login a {
+            width: 45px; /* Slightly larger */
+            height: 45px; /* Slightly larger */
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 12px; /* Slightly larger margin */
+            color: #fff;
+            text-decoration: none;
+        }
+        
+        .social-login .facebook {
+            background-color: #3b5998;
+        }
+        
+        .social-login .google {
+            background-color: #dd4b39;
+        }
+        
+        .social-login .twitter {
+            background-color: #1da1f2;
+        }
+        
+        .terms {
+            font-size: 12px;
+            color: #666;
+            margin-top: 25px; /* Slightly larger margin */
+            text-align: center;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                width: 90%;
+                margin: 20px auto;
+            }
+            
+            .benefits-section {
+                border-radius: 0 0 24px 24px; /* Adjust border radius for mobile */
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-image"></div>
+    
+    <div class="container">
+        <div class="form-section">
+            <div class="logo">
+                <img src="logo.png" alt="WhatCanIEat Logo" onerror="this.onerror=null; this.src='data:image/svg+xml;charset=UTF-8,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 500 100\'%3E%3Cstyle%3E.text %7B font-family: Arial; font-size: 48px; font-weight: bold; %7D .icon %7B fill: %23333; %7D%3C/style%3E%3Ccircle cx=\'80\' cy=\'50\' r=\'40\' class=\'icon\' stroke=\'black\' stroke-width=\'2\' fill=\'white\'/%3E%3Cpath d=\'M60,40 C70,30 90,30 100,40 M65,50 C75,60 85,60 95,50 M80,25 L80,75\' stroke=\'%23333\' stroke-width=\'3\' fill=\'none\'/%3E%3Ctext x=\'140\' y=\'65\' class=\'text\'%3EWhatCanIEat%3C/text%3E%3C/svg%3E'">
+            </div>
+            
+            <h2>Create Account</h2>
+            <form action="register_user.php" method="POST" id="signup-form">
+                <input type="text" name="name" required placeholder="Full Name">
+                <input type="email" name="email" required placeholder="Email Address">
+                <div class="password-container">
+                    <input type="password" name="password" id="password" required placeholder="Password">
+                    <span class="password-toggle" id="password-toggle">
+                        <i class="fi fi-rr-eye-crossed" id="hide-password"></i>
+                        <i class="fi fi-rs-eye" id="show-password" style="display: none;"></i>
+                    </span>
+                </div>
+                <div class="password-requirements">
+                    <p>Password must contain:</p>
+                    <ul>
+                        <li id="length">At least 8 characters <span class="condition-met">✓</span></li>
+                        <li id="uppercase">At least one uppercase letter <span class="condition-met">✓</span></li>
+                        <li id="lowercase">At least one lowercase letter <span class="condition-met">✓</span></li>
+                        <li id="number">At least one number <span class="condition-met">✓</span></li>
+                        <li id="special">At least one special character <span class="condition-met">✓</span></li>
+                    </ul>
+                </div>
+                <button type="submit" id="signup-button" disabled>CREATE ACCOUNT</button>
+            </form>
+            
+            <div id="error-message" class="error-message"></div>
+            
+            <div class="terms">
+                By clicking on "Create Account", you are agreeing to the Terms of Service and our Privacy Policy.
+            </div>
+            
+            <div class="social-login">
+                <a href="#" class="facebook">f</a>
+                <a href="#" class="google">G</a>
+                <a href="#" class="twitter">t</a>
+            </div>
+            
+            <p style="text-align: center; margin-top: 20px;">
+                Already have an account? <a href="login.html" style="color: #4CAF50;">Login</a>
+            </p>
+        </div>
+        
+        <div class="benefits-section">
+            <h2>Create Account</h2>
+            <p>What you will get?</p>
+            
+            <ul class="benefits-list">
+                <li>Find recipes based on ingredients you have</li>
+                <li>Share recipes with your friends and discover new ones</li>
+                <li>More than 15,000 recipes from around the world</li>
+                <li>Organize recipes by tag, share it with your friends</li>
+                <li>Get personalized dietary recommendations</li>
+            </ul>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('signup-form');
+            const passwordInput = document.getElementById('password');
+            const passwordToggle = document.getElementById('password-toggle');
+            const showPasswordIcon = document.getElementById('show-password');
+            const hidePasswordIcon = document.getElementById('hide-password');
+            const lengthCheck = document.getElementById('length');
+            const uppercaseCheck = document.getElementById('uppercase');
+            const lowercaseCheck = document.getElementById('lowercase');
+            const numberCheck = document.getElementById('number');
+            const specialCheck = document.getElementById('special');
+            const signupButton = document.getElementById('signup-button');
+            const errorMessage = document.getElementById('error-message');
+            
+            // Toggle password visibility
+            passwordToggle.addEventListener('click', function() {
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+                
+                // Toggle visibility of eye icons
+                if (type === 'password') {
+                    hidePasswordIcon.style.display = 'inline';
+                    showPasswordIcon.style.display = 'none';
+                } else {
+                    hidePasswordIcon.style.display = 'none';
+                    showPasswordIcon.style.display = 'inline';
+                }
+            });
+            
+            // Function to validate password
+            function validatePassword(password) {
+                const minLength = 8;
+                const hasUpperCase = /[A-Z]/.test(password);
+                const hasLowerCase = /[a-z]/.test(password);
+                const hasNumbers = /\d/.test(password);
+                const hasSpecialChar = /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(password);
+                
+                // Update checklist
+                updateCondition(lengthCheck, password.length >= minLength);
+                updateCondition(uppercaseCheck, hasUpperCase);
+                updateCondition(lowercaseCheck, hasLowerCase);
+                updateCondition(numberCheck, hasNumbers);
+                updateCondition(specialCheck, hasSpecialChar);
+                
+                // Calculate strength
+                let strength = 0;
+                if (password.length >= minLength) strength++;
+                if (hasUpperCase) strength++;
+                if (hasLowerCase) strength++;
+                if (hasNumbers) strength++;
+                if (hasSpecialChar) strength++;
+                
+                // Enable/disable submit button
+                signupButton.disabled = strength < 5;
+                
+                return strength === 5; // All criteria met
+            }
+            
+            function updateCondition(element, isValid) {
+                const checkmark = element.querySelector('.condition-met');
+                if (isValid) {
+                    element.style.color = '#4CAF50';
+                    checkmark.style.display = 'inline';
+                } else {
+                    element.style.color = '';
+                    checkmark.style.display = 'none';
+                }
+            }
+            
+            // Check password as user types
+            passwordInput.addEventListener('input', function() {
+                validatePassword(this.value);
+            });
+            
+            // Form submission
+            form.addEventListener('submit', function(e) {
+                if (!validatePassword(passwordInput.value)) {
+                    e.preventDefault();
+                    errorMessage.textContent = 'Please ensure your password meets all the requirements.';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

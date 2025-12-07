@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - WhatCanIEat</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Add Flaticon CSS for the icons -->
+    <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/uicons-regular-rounded/css/uicons-regular-rounded.css'>
+    <link rel='stylesheet' href='https://cdn-uicons.flaticon.com/uicons-regular-straight/css/uicons-regular-straight.css'>
+    <!-- Add Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: #f5f5f5;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .bg-image {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background: url('bg1.jpg') no-repeat center center/cover;
+            z-index: -2;
+            opacity: 0.8;
+        }
+        
+        .bg-overlay {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.3);
+            z-index: -1;
+        }
+        
+        .page-container {
+            display: flex;
+            width: 100%;
+            min-height: 100vh;
+            position: relative;
+        }
+        .register{
+            color: black;
+        }
+
+        .content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-left: 10%;
+            color: #333;
+        }
+        
+        .content h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 26px;
+            margin-bottom: 15px;
+            color: #333;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        
+        .content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            line-height: 1.3;
+            margin-bottom: 30px;
+            max-width: 500px;
+            font-weight: 700;
+        }
+        
+        .login-container {
+            width: 380px;
+            background-color: white;
+            border-radius: 24px;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.15);
+            padding: 40px;
+            margin: 50px;
+            align-self: center;
+        }
+        
+        .logo {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .logo img {
+            height: 70px;
+            width: auto;
+            border-radius: 12px;
+        }
+        
+        .password-container {
+            position: relative;
+            width: 100%;
+        }
+        
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            user-select: none;
+            z-index: 2;
+            color: #666;
+            font-size: 18px;
+        }
+        
+        .password-toggle i {
+            font-size: 18px;
+        }
+        
+        .password-toggle:hover {
+            color: #333;
+        }
+        
+        .login-container h2 {
+            margin-bottom: 20px;
+            color: #333;
+            font-size: 26px;
+            text-align: center;
+        }
+        
+        .login-container input {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 24px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+        
+        .login-container button {
+            width: 100%;
+            padding: 14px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 24px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 15px;
+            transition: background-color 0.3s;
+        }
+        
+        .login-container button:hover {
+            background-color: #388E3C;
+        }
+        
+        .social-login {
+            display: flex;
+            justify-content: center;
+            margin-top: 25px;
+        }
+        
+        .social-login a {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 12px;
+            color: #fff;
+            text-decoration: none;
+        }
+        
+        .social-login .facebook {
+            background-color: #3b5998;
+        }
+        
+        .social-login .google {
+            background-color: #dd4b39;
+        }
+        
+        .social-login .twitter {
+            background-color: #1da1f2;
+        }
+        
+        p a {
+            color: #4CAF50;
+            text-decoration: none;
+        }
+        
+        p a:hover {
+            text-decoration: underline;
+        }
+        
+        p {
+            text-align: center;
+            margin-top: 15px;
+        }
+        
+        @media (max-width: 768px) {
+            .page-container {
+                flex-direction: column;
+            }
+            
+            .content {
+                padding: 20px;
+                text-align: center;
+                align-items: center;
+            }
+            
+            .content h1 {
+                font-size: 32px;
+            }
+            
+            .login-container {
+                width: 90%;
+                max-width: 380px;
+                margin: 20px auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-image"></div>
+    <div class="bg-overlay"></div>
+    
+    <div class="page-container">
+        <div class="content">
+            <h2>FIND YOUR PERFECT MEAL</h2>
+            <h1>Transform ingredients into delicious recipes</h1>
+        </div>
+        
+        <div class="login-container">
+            <div class="logo">
+                <img src="logo.png" alt="WhatCanIEat Logo" onerror="this.onerror=null; this.src='data:image/svg+xml;charset=UTF-8,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 500 100\'%3E%3Cstyle%3E.text %7B font-family: Arial; font-size: 48px; font-weight: bold; %7D .icon %7B fill: %23333; %7D%3C/style%3E%3Ccircle cx=\'80\' cy=\'50\' r=\'40\' class=\'icon\' stroke=\'black\' stroke-width=\'2\' fill=\'white\'/%3E%3Cpath d=\'M60,40 C70,30 90,30 100,40 M65,50 C75,60 85,60 95,50 M80,25 L80,75\' stroke=\'%23333\' stroke-width=\'3\' fill=\'none\'/%3E%3Ctext x=\'140\' y=\'65\' class=\'text\'%3EWhatCanIEat%3C/text%3E%3C/svg%3E'">
+            </div>
+            
+            <h2>Login</h2>
+            <form action="login_process.php" method="POST">
+                <input type="email" name="email" required placeholder="Email Address">
+                <div class="password-container">
+                    <input type="password" name="password" id="login-password" required placeholder="Password">
+                    <span class="password-toggle" id="login-password-toggle">
+                        <i class="fi fi-rr-eye-crossed" id="hide-password"></i>
+                        <i class="fi fi-rs-eye" id="show-password" style="display: none;"></i>
+                    </span>
+                </div>
+                <button type="submit">LOGIN</button>
+            </form>
+            
+            <div class="social-login">
+                <a href="#" class="facebook">f</a>
+                <a href="#" class="google">G</a>
+                <a href="#" class="twitter">t</a>
+            </div>
+            <div class="register">
+                <p>Don't have an account? <a href="register.html">Sign Up</a></p>
+            </div>
+
+            <p><a href="admin_login.php">Admin Panel</a></p>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const passwordInput = document.getElementById('login-password');
+            const passwordToggle = document.getElementById('login-password-toggle');
+            const showPasswordIcon = document.getElementById('show-password');
+            const hidePasswordIcon = document.getElementById('hide-password');
+            
+            // Toggle password visibility
+            passwordToggle.addEventListener('click', function() {
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+                
+                // Toggle visibility of eye icons
+                if (type === 'password') {
+                    hidePasswordIcon.style.display = 'inline';
+                    showPasswordIcon.style.display = 'none';
+                } else {
+                    hidePasswordIcon.style.display = 'none';
+                    showPasswordIcon.style.display = 'inline';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
